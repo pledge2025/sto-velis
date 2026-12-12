@@ -1,4 +1,4 @@
 window.STO_CONFIG = {
-  url: 'OVDJE_PROJECT_URL',
-  key: 'OVDJE_PUBLISHABLE_KEY'
+  url: 'https://xxxxxxxx.supabase.co',
+  key: 'sb_publishable_xxxxxxxxx'
 };
