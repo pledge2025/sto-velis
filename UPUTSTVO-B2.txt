@@ -1,0 +1,11 @@
+Što veliš? — Design update v0.3.0-b2
+
+Za postojeću v0.3.0, uključujući b1. Paket sadrži i odobrene b1 logotipe i ikonice; b1 ne moraš posebno instalirati.
+1. Sačuvaj prethodnu verziju u GitHub istoriji (commit).
+2. Raspakuj i učitaj sve web datoteke iz ovog paketa u osnovni direktorijum repozitorijuma. Uputstvo ne moraš učitati.
+3. NE MIJENJAJ config.js, qr.js niti Supabase. Nema SQL migracije. Ne briši ostale postojeće datoteke.
+4. Kada GitHub objavi izmjene, Ctrl+F5.
+5. Provjeri u probnom režimu listu i uređivač, pokretanje sesije, projekciju, promjenu teme, skriveni prikaz, glasanje, prethodno/sljedeće pitanje, završetak i izvoz.
+6. Tema projektora čuva se lokalno na uređaju, pa se bira na računaru koji prikazuje rezultate.
+
+Provjere: Node syntax + generisanje HTML prikaza sa simuliranim stanjem, Chromium statički prikazi na više rezolucija. Kompletnu interaktivnu navigaciju Chromium blokira u ovom okruženju; produkcijska baza nije testirana. Nema novih sigurnosnih izmjena. Font je postojeći sistemski stack. Ako nešto ne radi, vrati prethodni commit (baza ostaje ista).
