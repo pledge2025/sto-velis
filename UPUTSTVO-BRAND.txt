@@ -1,0 +1,8 @@
+Što veliš? — Brand foundation 0.3.0-b1
+
+Vizuelni dodatak za v0.3.0. Nema SQL migracije.
+Zamijeni app.js, style.css, index.html, manifest.webmanifest, icon-192.png, icon-512.png. Dodaj logo.svg, logo-white.svg, logo-stacked.svg, logo-stacked-white.svg, brand-mark.svg, favicon.svg.
+Ne mijenjaj config.js, qr.js ni bazu. Sačuvaj prethodne datoteke radi povratka.
+Nakon GitHub objave Ctrl+F5. Provjeri početnu, prijavu, aktivnu sesiju, projektor i telefon.
+Logotipi su vektorske putanje; nije potreban font. Inter Display korišćen samo za oblikovanje putanja.
+Ovo je prva faza vizuelnog identiteta, ne kompletan redizajn niti sigurnosna nadogradnja.
