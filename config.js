@@ -1,4 +1,4 @@
 window.STO_CONFIG = {
-  url: 'https://xxxxxxxx.supabase.co',
-  key: 'sb_publishable_xxxxxxxxx'
+  url: "https://qyyhktywqxkggkntojqa.supabase.co",
+  key: "sb_publishable_kHNwGwuDigJS2Ll9JsXe7Q_Nm3eKD41"
 };
