@@ -1,2 +1,4 @@
-// Only public/publishable credentials. NEVER paste a service_role or secret key here.
-window.STO_CONFIG = { url: '', key: '' };
+window.STO_CONFIG = {
+  url: 'OVDJE_PROJECT_URL',
+  key: 'OVDJE_PUBLISHABLE_KEY'
+};
