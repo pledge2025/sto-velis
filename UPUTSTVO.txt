@@ -1,25 +1,26 @@
-ŠTO VELIŠ? — v0.3.1 / Stability Edition
-Osnova: v0.3.0 sa dizajnom B2.
+ŠTO VELIŠ? — v0.4.0 / Interaction Edition
+Osnova: v0.3.1 + B2 vizuelni identitet.
 
-INSTALACIJA
-0. Ne instalirati tokom aktivne ankete. Sačuvati važne rezultate i napraviti rezervnu kopiju baze ako je dostupna. Sačuvati prethodne GitHub datoteke/commit.
-1. Supabase SQL Editor: izvršiti samo update-v031.sql. Sačekati uspješnu potvrdu. Migracija ne briše podatke; dodaje dvije kolone, trigger i RPC funkcije. Traži prethodno instaliran v0.3.0 SQL.
-2. GitHub: zamijeniti app.js i index.html, dodati transport.js. Ne mijenjati config.js, style.css, qr.js, logo i ikonice. Sva tri web fajla objaviti u istom commitu. Osvježiti Ctrl+F5.
-3. Otvoriti novu probnu sesiju; provjeriti prijavu, 2 telefona, prikaz projektora, skriveni režim, prelazak, CSV i centar za rezultate.
+INSTALACIJA (jedan update)
+0. Ne instalirati tokom aktivne sesije. Sačuvati važne rezultate i prethodni commit; napraviti rezervnu kopiju baze ako je dostupna.
+1. Supabase → SQL Editor → New query: izvršiti update-v040.sql. Ova transakcija zamjenjuje nekoliko RPC funkcija, ali ne briše niti prepisuje postojeće podatke. Zahtijeva prethodno instaliranu migraciju update-v031.sql. Ako dobiješ grešku, ne nastavljaj sa GitHub-om.
+2. GitHub: u istom commitu zamijeniti app.js, index.html, style.css; dodati interactions.js. Postojeći transport.js (iz 0.3.1), config.js, qr.js, logo, manifest i ikonice ostaviti netaknute. Ne učitavati SQL/QA/uputstvo u javni repozitorijum.
+3. Nakon objave osvježiti Ctrl+F5. Otvoriti Moje ankete → Učitaj primjer interakcija → Probaj anketu. Probni režim je lokalni, u istom pregledaču. Simuliraj 10 učesnika i provjeri četiri nova tipa, skriveni režim, prethodne rezultate i izvoz.
+4. Opcioni test test-v040.sql izvršiti u posebnom SQL Editor upitu nakon migracije (sintetički podaci, ROLLBACK). Očekuje se PASS / Success. Ovaj test nije pokrenut u stvarnoj bazi u razvojnom okruženju.
+5. Napraviti novu testnu online sesiju sa najmanje dva uređaja. Provjeriti sva četiri nova tipa i jednu običnu anketu. Ne koristiti stare stvarne sesije za testne glasove.
 
-DODATNI TEST (OPCIONO)
-test-v031.sql: pokrenuti u odvojenom SQL Editor upitu tek nakon migracije. Kreira isključivo privremenu testnu sesiju sa slučajnim kodom i na kraju izvršava ROLLBACK. Ne koristiti tokom aktivnog seminara. Očekuje se NOTICE PASS ili Success; u slučaju greške poslati poruku greške. Nije izvršen u ovom okruženju. test-transport.cjs: lokalni Node.js test sa simuliranim HTTP odgovorima; nije datoteka za web hosting.
+NOVE INTERAKCIJE
+- Word cloud: jedna riječ do 40 znakova, bez razmaka; spajanje velikih/malih slova, bez automatskog spajanja sinonima, padeža ili varijanti sa/bez dijakritike. Veličina riječi prema frekvenciji, uz broj pojavljivanja. Projektor i voditelj prikazuju do 24 najčešće riječi, potpuni pregled u analitici.
+- Otvoreni odgovor: jedan odgovor do 220 znakova. Projektor i voditeljski live prikaz prikazuju prvih 6; svi u centru za rezultate i izvozu. Tekst prikazujemo bez izvršavanja HTML-a. Ne unositi lične podatke. Nema moderiranja pojedinačnih komentara niti automatskog filtera; preporučujemo ručno otkrivanje i pregled u centru za rezultate prije javnog prikaza.
+- Skala 1–5 ili 1–10: distribucija, prosjek. Značenje krajnjih vrijednosti voditelj navodi u tekstu pitanja.
+- Rangiranje: 2–10 opcija, sve se rangiraju dodirom redom. N bodova za prvo, N-1 za drugo, ... 1 za posljednje mjesto. Zbir bodova i broj prvih mjesta; u tabelarnom izvozu kolona Broj/Procenat kod rangiranja označava prva mjesta. Izjednačeni bodovi ostaju izjednačeni.
+- Novi tipovi koriste postojeća tri režima prikaza, uz ručni kao podrazumijevani. Možeš ih kombinovati sa anketom i kvizom u istoj sesiji. Svi postojeći predlošci, uključujući limite 3–3–3–1–3, ostaju isti.
+- PNG izvoz Word clouda daje horizontalni pregled frekvencija; rangiranje daje bodove, otvoreni odgovori tekstualnu listu. Excel/CSV uključuju dodatne kolone za bodove i prosjek te tekstualne odgovore. PDF koristi postojeći print prikaz. Grafički izvoz novih tipova još nije potvrđen u stvarnoj online sesiji.
 
-PROMJENE
-- Transport autentifikacije odvojen od app.js; serijalizacija osvježavanja u podržanim pregledačima (Web Locks); povratak na prijavu na host linku; serverska odjava lokalne sesije. Već izdati pristupni JWT može ostati važeći do isteka.
-- Ponovljeno slanje identičnog glasa nakon mrežne greške; ne upisuje drugi glas. Različit ponovni odgovor odbija server. Nema automatskog ponavljanja drugih upravljačkih komandi kada nije poznato jesu li već izvršene.
-- Kontrola indeksa pitanja za upravljačke komande; rezultati odvojeni od redovnog osvježavanja. Za izvoz se učitava puni izvještaj.
-- Adaptivno periodično osvježavanje: host/projektor 2 s u aktivnom prikazu; telefon 3 s tokom glasanja, 5 s nakon potvrde, 15 s u pozadini, do 20 s pri greškama. Periodično osvježavanje ostaje, Realtime nije uveden.
-- Auto otkrivanje: najmanje 15 s od otvaranja pitanja i posljednjeg novog priključenja, kada su svi evidentirani odgovorili; po isteku podešenog tajmera otkriva se i ako nijesu svi odgovorili. Učesnik koji napusti salu i ne glasa i dalje se računa; voditelj može ručno otkriti rezultat. Za pitanje otvoreno prije migracije bez tajmera potrebna je ručna komanda. Lokalna proba prati isto pravilo.
-- Upiti agregiraju broj glasova i imenilac iz istog skupa podataka. Puni izvještaj učitava se samo na zahtjev.
+QA
+node test-interactions.cjs: lokalni testovi matematičke logike, validacije, konverzije, interfejsa, lokalnog glasanja, skrivenih i prikazanih rezultata, sigurnog HTML prikaza i izvještajnih redova. Prošli.
+Dodatno: interaktivna Chromium proba sa učitanim sadržajem i lokalnom memorijom; kreiranje četiri pitanja, glasanje, otkrivanje i prelazak za svaki tip bez JS grešaka. Direktna navigacija na lokalnu web stranicu blokirana u testnom okruženju. SQL migracija, stvarna Supabase veza, višeurđajna proba i potpuni izvoz datoteka u produkciji ostaju za provjeru.
 
-OGRANIČENJA
-Nije riješeno glasanje iste osobe iz dva pregledača ili brisanjem identifikatora; anonimnost ostaje. Nema IP/uređaj fingerprintinga, nema novih ličnih podataka osim tehničkog vremena priključivanja. Nije sproveden test opterećenja, nezavisan audit ili stvarni PostgreSQL/Supabase test. Testovi transporta koriste mock odgovore, ne potvrđuju produkcijsku bazu. CSS, logo i postojeći podaci nijesu mijenjani. Ovaj paket je inkrementalan; ne sadrži cijeli sajt.
-
-POVRATAK
-Ako novi frontend ima problem, vratiti prethodni GitHub commit (app.js i index.html). Stari RPC sv_state ostaje dostupan sa punim izvještajem; nove kolone i funkcije mogu ostati. Promjena ponašanja SQL glasanja i auto otkrivanja ostaje i na starom frontendu; za potpuni rollback SQL-a potreban je zasebno pregledan plan. Ne izvršavati nasumične DROP ili DELETE naredbe.
+OGRANIČENJA / NAREDNE FAZE
+Q&A sa moderacijom i glasovima, višestavkovne matrice skala, višestruke riječi po učesniku, Realtime, odvojena testna baza, provjera stvarnog opterećenja i nezavisan sigurnosni audit nijesu dio ove verzije. Ne garantujemo pun ekran za veoma duge tekstove na svim mobilnim uređajima.
+Ako frontend ne radi, vratiti prethodni GitHub commit. Migracija ne briše podatke; prethodni frontend ne zna prikazivati nove tipove pa ne pokretati te sesije starim frontend-om. Za kompletan povratak SQL-a potreban je zaseban plan; ne izvršavati DROP/DELETE naslijepo.
