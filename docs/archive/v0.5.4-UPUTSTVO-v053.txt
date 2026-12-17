@@ -1,0 +1,28 @@
+ŠTO VELIŠ? v0.5.3 — završna dorada dashboarda
+Preduslov: v0.5.2 (ili v0.5.1 sa svim prethodnim SQL migracijama).
+
+1. Sačuvaj prethodni GitHub commit i po potrebi izvezi važne rezultate.
+2. U Supabase SQL Editoru izvrši update-v053.sql. Ova transakcija samo zamjenjuje
+   funkciju sv_library() koja čita pripreme i sesije. Ne mijenja tabele, ankete,
+   glasove ili rezultate; zadržava provjeru naloga i filtriranje po vlasniku.
+   Dodaje datum izmjene pripreme i zbirni broj prijavljenih učesnika.
+   Ako SQL ne prođe, ne nastavljaj bez provjere. Web datoteke rade i sa starim
+   formatom odgovora, ali bez metapodataka kojih u tom formatu nema.
+3. Na GitHub-u u istom commitu zamijeni app.js, index.html i style.css.
+   Ne učitavaj SQL, uputstvo ili testove na GitHub Pages. Ostale datoteke ne diraj.
+4. Osvježi aplikaciju, provjeri pripreme i sesije. Datum sesije je datum kreiranja,
+   ne nužno datum održavanja. Broj učesnika znači broj prijava u sesiju, ne broj
+   glasova ni nužno broj različitih fizičkih osoba. Nema izmišljanja nedostajućih podataka.
+5. Provjeri da li aktivna sesija postoji samo u 'Nastavi sesiju' na početnoj,
+   dok se završene nalaze u 'Nedavne završene sesije'. Sve su i dalje u odjeljku Sesije.
+   Status 'Glasanje je zatvoreno' ne znači da je sesija završena ili pauzirana.
+   Bočna navigacija ostaje pri skrolovanju, mobilna donja navigacija je nepromijenjena.
+6. Ako web izmjene ne odgovaraju, vrati prethodne tri datoteke. Dodatna polja iz SQL
+   funkcije kompatibilna su sa prethodnim klijentom.
+
+QA: JavaScript sintaksa i raniji regresioni testovi prošli. Izolovani Chromium sa
+simuliranim lokalnim skladištem: metapodaci, odsustvo nepoznatog datuma, statusi,
+uklanjanje duplikata, sticky navigacija, 15 alata i filter sesija; širine 320, 390,
+720, 768, 1024 i 1440 px; bez JavaScript grešaka. Direktna navigacija je blokirana.
+SQL nije izvršen na stvarnoj bazi. Nije testiran fizički telefon ili produkcijski nalog.
+Studio nije dio ove instalacije.

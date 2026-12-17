@@ -1,0 +1,13 @@
+ŠTO VELIŠ? — v0.2.0 / prvi krug dorada
+
+1. Sačuvaj postojeće verzije app.js, style.css i index.html (ili koristi GitHub istoriju commitova).
+2. Na Supabase SQL Editor → New query pokreni update-v020.sql. Migracija je transakcijska, ne briše postojeće redove, dodaje display_idx i ažurira RPC funkcije. Ako se pojavi greška, ne nastavljaj s GitHub izmjenom.
+3. Na GitHub-u zamijeni samo app.js, style.css i index.html. Ne mijenjaj config.js, qr.js i ostale datoteke.
+4. Nakon objavljivanja osvježi aplikaciju (Ctrl+F5). U uređivaču pitanja odaberi prikaz rezultata: Uživo, Na komandu voditelja ili Kada svi učesnici odgovore. Stare ankete zadržavaju prethodni režim. Za izmijenjena podešavanja pokreni novu sesiju; već pokrenuta sesija čuva svoju kopiju pitanja.
+5. Testiraj s dva različita uređaja: ručno otkrivanje, automatsko otkrivanje poslije oba odgovora, prethodni grafikon uz aktivno glasanje, povratak na aktivno pitanje, pregled nakon kraja sesije. Provjeri da se stara sesija sa seminara može otvoriti.
+
+Automatsko otkrivanje čeka sve učesnike evidentirane u sesiji u trenutku provjere i ne aktivira se bez učesnika. Voditelj uvijek može ručno otkriti rezultate. Prikaz prethodnog pitanja ne otvara ponovo glasanje. Dok su rezultati skriveni, javni RPC ne vraća agregirane rezultate aktivnog pitanja; vlasnik sesije ima autorizovan pristup podacima radi izvoza.
+
+Provjereno lokalno: JS sintaksa, simulirana logika svih pet pitanja i tri režima, navigacija, Chromium prikaz voditeljskog panela na 1280×720, 1024×768 i 390×844 (lokalni sadržaj i simulirano skladište). Nije izvršeno testiranje migracije ili komunikacije na stvarnom Supabase projektu. Ne instalirati neposredno prije važnog događaja bez generalne probe.
+
+Fullscreen mobilnih uređaja, čuvanje anketa na nalogu i napredna analitika nijesu dio ovog paketa.

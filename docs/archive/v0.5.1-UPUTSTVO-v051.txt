@@ -1,0 +1,20 @@
+ŠTO VELIŠ? — v0.5.1 Dialogue Edition II
+Preduslov: instalirana v0.5.0 (uključujući SQL migraciju).
+
+INSTALACIJA
+1. Izvezi važne rezultate i sačuvaj prethodne web datoteke. Završi aktivne sesije.
+2. U Supabase SQL Editor izvrši update-v051.sql. Migracija je transakcijska; ne briše postojeće rezultate.
+3. Opcionalno izvrši test-v051.sql (sintetički podaci, ROLLBACK). Ako prijavi grešku, ne objavljuj novi frontend dok se ne razjasni.
+4. Na GitHub-u u istom commitu zamijeni app.js, index.html i style.css. interactions.js je priložen nepromijenjen radi lokalnog testa; ne moraš ga mijenjati.
+5. Ostavi config.js, transport.js, qr.js, logotipe, manifest i ikonice netaknute. Osvježi sve otvorene prikaze (Ctrl+F5).
+
+NOVO
+- Stani na crtu: voditelj bira Figurice ili Happy face nakon otkrivanja rezultata. Izbor se sinhronizuje na projektoru; velike koncentracije imaju numeričku oznaku. Numerički podaci ostaju u analitici.
+- Pogodi većinu: kod obične ankete sa jednim izborom ili Ovo ili ono, u ručnom režimu prikazivanja, prije otkrivanja rezultata klikni Pogodi većinu. Prvo treba da je stigao najmanje jedan odgovor. Lični odgovori se zaključavaju, otvara se procjena najčešće opcije. Tek nakon otkrivanja vidi se grupno poređenje. To nijesu predviđeni procenti nego učestalosti izbora najčešće opcije.
+- Ponovi vježbu i uporedi: poslije otkrivanja možeš otvoriti novi krug za redovne tipove pitanja. Kod živih rezultata prvo zatvori glasanje. Poređenje sa prvim krugom je grupno, ne individualno. Ponovljeni kviz ne povećava leaderboard. Posebni krugovi procjene većine i mape argumenata ne ponavljaju se direktno.
+- Privatne bilješke: otvori iz voditeljskog prostora, ručno sačuvaj, po želji preuzmi TXT. Bilješke su vezane za sesiju i nijesu dio javnih rezultata. Ne upisuj nepotrebne lične podatke.
+- Mapa argumenata: iz lobija ili nakon završetka trenutnog pitanja pokreni mapu unosom teme. Tri uzastopna otvorena pitanja: ZA, PROTIV, uslovi/nedoumice. Nakon trećeg otkrivanja dobijaš zajednički pregled. Na platnu se prikazuje najviše šest izjava po kategoriji; svi originalni odgovori dostupni su u analitici i tekstualnom izvozu. Nema automatskog kodiranja, moderacije ili glasanja o argumentima drugih.
+
+KONTROLA
+Node.js: node test-v051.cjs (iz direktorijuma raspakovanog paketa).
+Lokalni regresioni testovi i generisanje prikaza: prošli. Chromium: statički snimci oba prikaza na 1280x720. Nije izveden kompletan interaktivni test ove verzije u Chromiumu, niti izvršena SQL migracija na aktivnoj bazi. Provjeri sa dva telefona i odvojenim projektorom. CSV/XLSX sadrže rezultate pojedinih krugova i numeričke osnovice gdje su primjenjive; PNG poređenje je posebno podržano za liniju i postojeći Card sorting, za druge tipove PNG je prikaz jednog kruga.

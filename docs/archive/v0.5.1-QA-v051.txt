@@ -1,0 +1,11 @@
+PASS: interaction math, limits, normalization, conversion
+PASS: local vote, hidden/revealed projection, host for word
+PASS: local vote, hidden/revealed projection, host for open
+PASS: local vote, hidden/revealed projection, host for scale
+PASS: local vote, hidden/revealed projection, host for rank
+PASS: prior result review, report rows, raw text export, safe HTML, original question limits
+PASS: card sorting validation, all same category, hidden results, repeat, baseline, different n, stale repeat, subsequent questions, CSV comparison
+PASS: quick question guards, next question preserved, previous votes preserved, line and either ballots, hidden results, reports, willingness count and reset
+PASS: majority guess, locked original, hidden results, stale command, comparison, export
+PASS: repeat quiz/poll/line/either/scale/rank/word/open, baseline, no duplicate quiz score, both icon styles
+PASS: three argument rounds, hidden results, combined map, notes private, next question preserved

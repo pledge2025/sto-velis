@@ -1,0 +1,25 @@
+ŠTO VELIŠ? — v0.3.1 / Stability Edition
+Osnova: v0.3.0 sa dizajnom B2.
+
+INSTALACIJA
+0. Ne instalirati tokom aktivne ankete. Sačuvati važne rezultate i napraviti rezervnu kopiju baze ako je dostupna. Sačuvati prethodne GitHub datoteke/commit.
+1. Supabase SQL Editor: izvršiti samo update-v031.sql. Sačekati uspješnu potvrdu. Migracija ne briše podatke; dodaje dvije kolone, trigger i RPC funkcije. Traži prethodno instaliran v0.3.0 SQL.
+2. GitHub: zamijeniti app.js i index.html, dodati transport.js. Ne mijenjati config.js, style.css, qr.js, logo i ikonice. Sva tri web fajla objaviti u istom commitu. Osvježiti Ctrl+F5.
+3. Otvoriti novu probnu sesiju; provjeriti prijavu, 2 telefona, prikaz projektora, skriveni režim, prelazak, CSV i centar za rezultate.
+
+DODATNI TEST (OPCIONO)
+test-v031.sql: pokrenuti u odvojenom SQL Editor upitu tek nakon migracije. Kreira isključivo privremenu testnu sesiju sa slučajnim kodom i na kraju izvršava ROLLBACK. Ne koristiti tokom aktivnog seminara. Očekuje se NOTICE PASS ili Success; u slučaju greške poslati poruku greške. Nije izvršen u ovom okruženju. test-transport.cjs: lokalni Node.js test sa simuliranim HTTP odgovorima; nije datoteka za web hosting.
+
+PROMJENE
+- Transport autentifikacije odvojen od app.js; serijalizacija osvježavanja u podržanim pregledačima (Web Locks); povratak na prijavu na host linku; serverska odjava lokalne sesije. Već izdati pristupni JWT može ostati važeći do isteka.
+- Ponovljeno slanje identičnog glasa nakon mrežne greške; ne upisuje drugi glas. Različit ponovni odgovor odbija server. Nema automatskog ponavljanja drugih upravljačkih komandi kada nije poznato jesu li već izvršene.
+- Kontrola indeksa pitanja za upravljačke komande; rezultati odvojeni od redovnog osvježavanja. Za izvoz se učitava puni izvještaj.
+- Adaptivno periodično osvježavanje: host/projektor 2 s u aktivnom prikazu; telefon 3 s tokom glasanja, 5 s nakon potvrde, 15 s u pozadini, do 20 s pri greškama. Periodično osvježavanje ostaje, Realtime nije uveden.
+- Auto otkrivanje: najmanje 15 s od otvaranja pitanja i posljednjeg novog priključenja, kada su svi evidentirani odgovorili; po isteku podešenog tajmera otkriva se i ako nijesu svi odgovorili. Učesnik koji napusti salu i ne glasa i dalje se računa; voditelj može ručno otkriti rezultat. Za pitanje otvoreno prije migracije bez tajmera potrebna je ručna komanda. Lokalna proba prati isto pravilo.
+- Upiti agregiraju broj glasova i imenilac iz istog skupa podataka. Puni izvještaj učitava se samo na zahtjev.
+
+OGRANIČENJA
+Nije riješeno glasanje iste osobe iz dva pregledača ili brisanjem identifikatora; anonimnost ostaje. Nema IP/uređaj fingerprintinga, nema novih ličnih podataka osim tehničkog vremena priključivanja. Nije sproveden test opterećenja, nezavisan audit ili stvarni PostgreSQL/Supabase test. Testovi transporta koriste mock odgovore, ne potvrđuju produkcijsku bazu. CSS, logo i postojeći podaci nijesu mijenjani. Ovaj paket je inkrementalan; ne sadrži cijeli sajt.
+
+POVRATAK
+Ako novi frontend ima problem, vratiti prethodni GitHub commit (app.js i index.html). Stari RPC sv_state ostaje dostupan sa punim izvještajem; nove kolone i funkcije mogu ostati. Promjena ponašanja SQL glasanja i auto otkrivanja ostaje i na starom frontendu; za potpuni rollback SQL-a potreban je zasebno pregledan plan. Ne izvršavati nasumične DROP ili DELETE naredbe.

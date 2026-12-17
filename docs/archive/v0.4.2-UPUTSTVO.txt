@@ -1,0 +1,20 @@
+ŠTO VELIŠ? — v0.4.2 Card sorting
+Nadogradnja preko instalirane v0.4.1 (SQL 0.4.0).
+
+INSTALACIJA
+1. Prije nadogradnje sačuvaj kopiju postojećih web datoteka, rezultata i baze. Ne instaliraj tokom aktivne sesije.
+2. U Supabase SQL Editoru pokreni kompletan update-v042.sql. Migracija je u transakciji, mijenja postojeće funkcije i dodaje pomoćne funkcije; ne briše tabele, ankete ili glasove. Ako se pojavi greška, ne objavljuj nove web datoteke.
+3. Preporučeno: pokreni test-v042.sql i test-v040.sql zasebno u SQL Editoru kao administrator. Oba koriste sintetičke podatke i završavaju sa ROLLBACK. U slučaju greške provjeri stanje transakcije i po potrebi izvrši ROLLBACK. Testovi nijesu pokrenuti na tvojoj bazi iz ovog okruženja.
+4. GitHub: u jednom commitu zamijeni app.js, interactions.js, style.css i index.html. Ne uploaduj SQL, testove niti ovaj README u javni repozitorijum. Ne mijenjaj config.js, transport.js, qr.js, logotipe, ikonice ili manifest.
+5. Nakon objave Ctrl+F5 (i osvježi učesničke/projektorske kartice). Učitaj predložak Gdje je moja crvena linija? i prvo probaj lokalni režim; potom kreiraj posebnu kratku online probu sa dva uređaja.
+
+KORIŠĆENJE
+U uređivaču izaberi Razvrstavanje kartica. Dodaj 2–20 kartica i 2–5 različitih kategorija. Po želji nasumični redosljed. Nema ograničenja po kategoriji. Svaka kartica ima jedan izbor. Učesnik može izmijeniti raspored prije potvrde. Podrazumijevano rezultati su skriveni do komande voditelja. U režimu uživo, zatvori i prikaži rezultate prije ponavljanja.
+U voditeljskom prostoru poslije otkrivanja rezultata izaberi Ponovi vježbu i uporedi. Potvrdi. Novi krug se umeće odmah iza aktivnog pitanja, ne mijenja pripremu ankete niti prethodne odgovore. Novi krug se uvijek otvara u režimu skrivenih rezultata. Isti kod/QR. Učesnici klasifikuju iste kartice ponovo; prvi krug ostaje sačuvan. Svaki naredni krug poredi se sa prvim. Na projektoru se prikazuju procenat i broj odgovora za svaku karticu/kategoriju, uz n oba kruga. Izvještaj: zasebni redovi za svaki krug, dodatne kolone prvog kruga i promjena u procentnim poenima. PDF preko štampe, PNG pojedinačnog pitanja.
+
+PRIVATNOST I METODOLOGIJA
+Nema nove identifikacije ili individualne analitike; koristi se postojeći anonimni ključ učesnika za sprečavanje ponovnog glasanja po pitanju. Izvoz sadrži grupne rezultate, ne individualne putanje. Razlike između krugova nijesu dokaz promjene mišljenja pojedinaca. Procenti se računaju prema broju validnih odgovora u svakom krugu; kada n=0 prikaz je bez procenta. Zbog zaokruživanja zbir može odstupati od 100% za 1 p.p.
+
+QA
+node test-v042.cjs — lokalni regresioni i novi testovi (ne treba instalirati pakete). Vidi QA-RESULTATI.txt.
+Ograničenja: nema drag-and-drop, individualnog poređenja niti ponavljanja drugih vrsta pitanja. Uvoz dokumenata ostaje za narednu fazu. Za duge liste kartica projektorski prikaz može zahtijevati skrolovanje. Ukupno najviše 100 pitanja/krugova po sesiji. Produkcijska SQL provjera i potpuna provjera izvoza na realnom uređaju predstoje.

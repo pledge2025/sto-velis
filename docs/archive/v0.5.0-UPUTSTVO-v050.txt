@@ -1,0 +1,19 @@
+ŠTO VELIŠ? — v0.5.0 Dialogue Edition
+Nadogradnja verzije 0.4.2. Ne instalirati preko starije verzije bez prethodnih migracija.
+
+1. Prije instalacije izvezite važne rezultate i sačuvajte prethodni commit na GitHub-u. Ne instalirati tokom aktivne radionice.
+2. Supabase → SQL Editor: izvršiti update-v050.sql u cjelini. Migracija dodaje privremenu evidenciju poziva za obrazloženje, funkcije i validaciju novih tipova. Ne briše ankete ni glasove. Opcioni test-v050.sql koristi sintetičku sesiju i rollback; izvršiti samo kao administrator. Preporučuje se i prethodni test-v042.sql.
+3. GitHub: zamijeniti app.js, index.html, interactions.js i style.css u istom commitu. Ostale datoteke (config.js, transport.js, qr.js, logo, manifest, ikonice) ostaju netaknute. SQL i testove ne treba uploadovati na javni web.
+4. Nakon objave Ctrl+F5; na telefonima osvježiti stranicu. Probni režim → testirati prije stvarne radionice.
+
+NOVO
+Brzo pitanje: u voditeljskom panelu, iz lobija ili nakon otkrivanja rezultata (kod glasanja uživo i nakon zatvaranja). Otvara se odmah, ispred preostalih planiranih pitanja. Izbor: anketa (jedan odgovor, 2–24 opcije), Ovo ili ono, Stani na liniju, otvoreni odgovor, Word cloud, glasanje o tvrdnji. Rezultati su ručno skriveni. Dodato pitanje pripada aktivnoj sesiji, a ne originalnoj pripremi. Ukupan limit 100 pitanja. Nema novog QR koda.
+Stani na liniju: 0–100, korak 5, 21 pozicija; korisnik bira i potvrđuje odgovor. Dugme za eksplicitni izbor sredine. Projektor i analiza prikazuju grupnu distribuciju, bez identifikacije učesnika. CSV/Excel sadrže broj i procenat po poziciji; PNG koristi postojeći bar-export.
+Ovo ili ono: tačno dvije različite opcije, jedan odgovor, dva velika polja. Može se dodati i u uređivaču i tokom sesije.
+Spreman da objasnim: voditelj uključuje poziv nakon otkrivanja rezultata; učesnik može povući spremnost. Samo voditelj vidi broj, ne identitet ili vezu sa glasačkim odgovorom. Privremeni anonimni ključ sprječava dvostruko prebrojavanje. Evidencija se briše zatvaranjem poziva ili prelaskom na naredno pitanje; ne izvozi se. Učesnik se sam javlja da govori.
+
+TESTOVI
+node --check app.js; node --check interactions.js; node test-v050.cjs
+Testovi pokrivaju lokalnu logiku i generisanje HTML-a, prethodne tipove, Card sorting, čuvanje pitanja i glasova, odbijanje zastarjele komande, validaciju, privatnost broja zainteresovanih i izvoz redova. Dodatno je interaktivni test izveden u izolovanom Chromiumu sa memorijskim skladištem; nije test mreže ili produkcijske baze. SQL test nije izvršen u ovom okruženju. Na aktivnoj bazi testirati s dva telefona, hostom i projektorom prije radionice.
+
+ODLOŽENO: Pogodi većinu, univerzalno ponavljanje i poređenje, bilješke moderatora, mapa argumenata, MiniLab i NarrativeLab. Nema novih plaćenih servisa. Dizajn ostaje isti osim namjenskih prikaza novih interakcija.

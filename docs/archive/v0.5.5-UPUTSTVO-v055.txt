@@ -1,0 +1,12 @@
+ŠTO VELIŠ? v0.5.5 — završna dorada dizajna
+
+Polazna verzija: v0.5.4. Paket je kumulativan od v0.5.2 (koja podrazumijeva v0.5.1 i njene SQL migracije).
+
+1. Sačuvaj prethodni GitHub commit.
+2. Ako je update-v053.sql već izvršen, Supabase ne diraj. Ako prelaziš sa v0.5.2 ili ranije i nijesi izvršio v0.5.3 migraciju, prvo izvrši priloženi update-v053.sql (uz prethodno primijenjene migracije do v0.5.1). Ova verzija ne uvodi novu SQL izmjenu.
+3. U istom commitu zamijeni app.js, index.html i style.css. Ostale web datoteke (config.js, transport.js, interactions.js, qr.js, logo, manifest i ikonice) ostaju netaknute. Uputstva i SQL nijesu potrebni u javnom repozitorijumu.
+4. Osvježi aplikaciju. Provjeri v0.5.5 u dnu naslovne.
+
+Izmjene: smanjen glavni naslov, uklonjena vidljiva duplirana oznaka koda uz zadržanu pristupačnu oznaku za čitače ekrana, koralni upitnik, prirodniji tekst za voditelje. Jedno dugme Dodaj pitanje otvara izbor svih 9 podržanih tipova pitanja. Lista prikazuje tip, jasno označava aktivno pitanje i ne izdvaja skalu kao posebno dugme. Rang-lista je eksplicitno označena kao kviz opcija; logika i sačuvano podešavanje ostaju isti. Postojeća pitanja se ne mijenjaju. Funkcije vezane za aktivnu sesiju ostaju u katalogu i voditeljskom panelu.
+
+Lokalna provjera: prethodni Node regresioni testovi v0.5.1; Chromium, 9 širina od 320 do 1920 px za naslovnu i izbor pitanja; svi tipovi, odustajanje i Escape, fokus, limit 100, očuvanje originalnih pitanja, validacija i rute sva tri ulaza, dashboard na 6 širina. Korišćeni su lokalni simulirani podaci/skladište. Produkcijski Supabase, fizički telefon i mrežno glasanje nijesu testirani. Nakon instalacije provjeri prijavu, kreiranje dva različita tipa pitanja i probno glasanje.

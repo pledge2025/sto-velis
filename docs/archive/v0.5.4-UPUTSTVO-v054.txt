@@ -1,0 +1,21 @@
+ŠTO VELIŠ? v0.5.4 — završni paket naslovne i dashboarda
+Preduslov: v0.5.2 ili v0.5.1 sa svim prethodnim migracijama.
+1. Sačuvaj prethodni GitHub commit. Ako update-v053.sql još nije izvršen,
+   izvrši ga u Supabase SQL Editoru; dodaje samo metapodatke za dashboard.
+   Ako je već izvršen, nema nove SQL migracije. Ako SQL ne prođe, zaustavi se.
+2. Na GitHub-u u istom commitu zamijeni app.js, index.html i style.css.
+   Ostale datoteke ostavi netaknute. SQL i uputstva ne učitavaj na GitHub Pages.
+3. Osvježi aplikaciju. Provjeri pristup voditelju, prijavu sa stvarnim kodom,
+   projektorski prikaz i postojeće pripreme/sesije. Na telefonu provjeri unos.
+4. Ako nešto ne odgovara, vrati prethodne tri datoteke. Metadata SQL kompatibilan je
+   sa prethodnim klijentom. Studio nije dio ove produkcijske instalacije.
+
+Promjene: naslovna po usvojenom konceptu, tekst 'Niko nije samo publika.',
+'A što ti veliš?', odvojene uloge, postojeća validacija koda (8 heksadecimalnih
+znakova), pristupačne oznake polja i responzivni raspored. Uključene sve v0.5.3
+izmjene dashboarda; detalji u UPUTSTVO-v053.txt.
+QA: Node regresioni testovi v0.5.1 prošli; izolovani Chromium, 9 širina 320–1920 px,
+provjera forme i ulaza u tri prikaza, odbijanje neispravnog koda, normalizacija
+malih slova, otvaranje projektora, 6 širina dashboarda, metadata, 15 alata,
+filteri, aktivna sesija i sticky navigacija. Nije bilo JS grešaka. Skladištenje
+simulirano, nisu testirani produkcijski Supabase, stvarni mrežni QR ulaz ni iPhone.

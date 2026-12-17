@@ -1,0 +1,21 @@
+ŠTO VELIŠ? — 0.3.0
+Jedinstveni paket za postojeću verziju 0.2.1 ili 0.2.2.
+
+1. Prije instalacije izvezi važne rezultate iz trenutne verzije i sačuvaj prethodne GitHub datoteke.
+2. U postojećem Supabase projektu otvori SQL Editor → New query. Kopiraj sav sadržaj update-v030.sql i pokreni Run. Ako se pojavi upozorenje o destruktivnoj radnji, ono se odnosi na definiciju sv_delete_room (brisanje se ne poziva prilikom instalacije). U slučaju greške nemoj nastaviti sa GitHub korakom.
+3. Na GitHub-u zamijeni app.js, style.css, index.html u osnovnom direktorijumu. Commit changes. NE MIJENJAJ config.js, qr.js, manifest.webmanifest ni ikone.
+4. Nakon objavljivanja osvježi aplikaciju (Ctrl+F5) na računaru i ponovo otvori kartice na telefonu.
+5. Učitaj raniju završenu sesiju, provjeri Rezultati i izvoz. Probaj novu anketu, glasanje, otkrivanje, navigaciju i projektorski prikaz. Brisanje provjeri samo sa probnom stvarnom sesijom koju smiješ obrisati.
+
+NOVO
+- Obriši sesiju uz potvrdu (trajno briše njene glasove; priprema ostaje).
+- Centar za rezultate, pretraga i filtriranje sesija, dupliranje priprema.
+- Horizontalni, vertikalni, kružni, istaknuti grafikoni; neprikladni tipovi automatski prelaze na horizontalni. Kružni samo za jedan izbor i kada zbir odgovora odgovara broju učesnika. Redosljed i prikaz broja/procenata.
+- Excel (.xlsx) sa tri lista, CSV, PDF preko dijaloga za štampu (Save as PDF), PNG horizontalnog grafikona širine 1800 px. Izvoz PNG namjerno uvijek koristi pregledni horizontalni grafikon.
+- Probaj anketu u posebnoj kartici: simulacija 10 učesnika. Probni podaci su odvojeni, lokalni i ne šalju se Supabase-u. Projektor i učesnik u probi rade u istom pregledaču, ne preko drugih uređaja.
+- Skala 1–5 kao novi predložak ankete. Ostale nove vrste interakcija ostaju za zasebnu fazu.
+- Zatvori/otvori javni pristup završenoj sesiji; voditelj zadržava rezultate.
+- Ispravka otvaranja voditeljskog URL-a, serijalizacija obnove pristupnog tokena, indeksi za pretragu glasova i sesija.
+
+TESTIRANJE I OGRANIČENJA
+Lokalni Chromium testovi sa simuliranim skladištem i API odgovorima: probni režim, skriveni rezultati, pregled ranijeg pitanja, izvoz (XLSX pročitan openpyxl), brisanje i osvježavanje liste. Lokalna simulacija 25/50/100 učesnika provjerava obračun, ne stvarno opterećenje Supabase-a. SQL nije izvršen na produkcijskoj bazi. Nije sproveden nezavisan sigurnosni audit ni test paralelnih zahtjeva na stvarnoj bazi. Potvrdi produkciju prije narednog seminara.

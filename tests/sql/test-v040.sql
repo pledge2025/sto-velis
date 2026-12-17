@@ -1,0 +1,60 @@
+-- OPTIONAL QA: run as administrator after update-v040.sql, no active session. Synthetic data only.
+-- ROLLBACK at end; if an assertion raises an exception the transaction aborts.
+begin;
+do $$
+declare
+ u uuid:=gen_random_uuid(); c text:=upper(substr(md5(gen_random_uuid()::text),1,8));
+ a text:=repeat('a',32); b text:=repeat('b',32); s jsonb; rejected boolean;
+ qs jsonb:='[{"type":"poll","interaction":"word","text":"TEST word","options":["Tekstualni odgovor"],"otherIndex":0,"maxChoices":1,"seconds":0,"resultsMode":"manual"},{"type":"poll","interaction":"open","text":"TEST text","options":["Tekstualni odgovor"],"otherIndex":0,"maxChoices":1,"seconds":0,"resultsMode":"manual"},{"type":"poll","interaction":"scale","text":"TEST scale","options":["1","2","3","4","5"],"maxChoices":1,"seconds":0,"resultsMode":"manual"},{"type":"poll","interaction":"rank","text":"TEST rank","options":["A","B","C"],"maxChoices":3,"seconds":0,"resultsMode":"manual"},{"type":"poll","text":"TEST legacy poll","options":["A","B","C"],"maxChoices":2,"seconds":0,"resultsMode":"live"}]';
+begin
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','is_anonymous',false)::text,true);
+ if exists(select 1 from sv_private.rooms where code=c) then raise exception 'QA code collision'; end if;
+ perform public.sv_create(c,'TEMPORARY QA 0.4.0',qs,false);
+ perform public.sv_join(c,a); perform public.sv_join(c,b);
+ perform public.sv_advance(c,-1);
+ rejected:=false;
+ begin perform public.sv_vote_multi(c,a,0,array[0],'dvije riječi'); exception when raise_exception then rejected:=true; end;
+ if not rejected then raise exception 'FAIL: word limit'; end if;
+ perform public.sv_vote_multi(c,a,0,array[0],'Znanje');
+ perform public.sv_vote_multi(c,a,0,array[0],'Znanje');
+ perform public.sv_vote_multi(c,b,0,array[0],'znanje');
+ s:=public.sv_state_live(c,null,false);
+ if s->'interactionData' is distinct from 'null'::jsonb or s->'counts' is distinct from 'null'::jsonb or (s->>'answered')::int<>2 then raise exception 'FAIL: hidden word / duplicate'; end if;
+ perform public.sv_reveal_now(c,0);
+ s:=public.sv_state_live(c,null,false);
+ if s->'interactionData'->'words' is distinct from '[{"text":"znanje","count":2}]'::jsonb then raise exception 'FAIL: word totals'; end if;
+ perform public.sv_advance(c,0);
+ perform public.sv_vote_multi(c,a,1,array[0],'Test komentar');
+ s:=public.sv_state_live(c,b,false);
+ if s->'interactionData' is distinct from 'null'::jsonb or s::text like '%Test komentar%' then raise exception 'FAIL: text leaked'; end if;
+ perform public.sv_reveal_now(c,1);
+ s:=public.sv_state_live(c,null,false);
+ if s->'interactionData'->'texts' is distinct from '["Test komentar"]'::jsonb then raise exception 'FAIL: text'; end if;
+ perform public.sv_advance(c,1);
+ perform public.sv_vote_multi(c,a,2,array[0],null); perform public.sv_vote_multi(c,b,2,array[4],null);
+ perform public.sv_reveal_now(c,2);
+ s:=public.sv_state_live(c,null,false);
+ if (s->'interactionData'->>'average')::numeric is distinct from 3::numeric or s->'counts' is distinct from '[1,0,0,0,1]'::jsonb then raise exception 'FAIL: scale'; end if;
+ perform public.sv_advance(c,2);
+ rejected:=false;
+ begin perform public.sv_vote_multi(c,a,3,array[0,1],null); exception when raise_exception then rejected:=true; end;
+ if not rejected then raise exception 'FAIL: incomplete rank'; end if;
+ perform public.sv_vote_multi(c,a,3,array[0,1,2],null); perform public.sv_vote_multi(c,b,3,array[1,0,2],null);
+ s:=public.sv_state_live(c,null,false);
+ if s->'interactionData' is distinct from 'null'::jsonb then raise exception 'FAIL: hidden rank'; end if;
+ perform public.sv_reveal_now(c,3);
+ s:=public.sv_state_live(c,null,false);
+ if s->'interactionData'->'scores' is distinct from '[5,5,2]'::jsonb or s->'interactionData'->'first' is distinct from '[1,1,0]'::jsonb then raise exception 'FAIL: rank'; end if;
+ perform public.sv_advance(c,3);
+ perform public.sv_vote_multi(c,a,4,array[0,2],null);
+ s:=public.sv_state_live(c,null,false);
+ if s->'counts' is distinct from '[1,0,1]'::jsonb or s->'interactionData' is distinct from 'null'::jsonb then raise exception 'FAIL: legacy poll'; end if;
+ perform public.sv_present(c,0);
+ s:=public.sv_state_live(c,null,false);
+ if s->'presentation'->'interactionData'->'words' is distinct from '[{"text":"znanje","count":2}]'::jsonb then raise exception 'FAIL: past result'; end if;
+ s:=public.sv_state(c,null,true);
+ if jsonb_array_length(s->'results')<>5 or s->'results'->1->'otherTexts' is distinct from '["Test komentar"]'::jsonb then raise exception 'FAIL: report'; end if;
+ raise notice 'PASS: 0.4.0 interaction SQL tests. Rolling back synthetic records.';
+end $$;
+rollback;

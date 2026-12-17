@@ -1,0 +1,6 @@
+Što veliš? — v0.2.2 (nakon v0.2.1)
+1. Supabase SQL Editor: izvrši update-v022.sql. Upozorenje o DELETE je očekivano: naredba je u tijelu funkcije i ne izvršava se pri instalaciji. Preporuka: izvezi važne rezultate prije migracije.
+2. GitHub: zamijeni app.js i index.html u root direktorijumu. Ostale datoteke ne mijenjaj (posebno config.js).
+3. Osvježi aplikaciju Ctrl+F5. U listi priprema i prethodno pokrenutih sesija sada piše Obriši.
+Brisanje pripreme ne briše prethodne sesije. Brisanje sesije trajno uklanja tu sesiju, njene učesnike i glasove, a ne pripremu. Potrebna je potvrda. Ako sesija nije završena, prekida se i pristup učesnicima.
+SQL funkcija provjerava identitet i vlasništvo. Nije testirana na produkcijskoj bazi. UI test sa simuliranim API-jem: otkazivanje, brisanje, osvježenje liste, drugi pregledač i odvojeno brisanje pripreme — prošlo.

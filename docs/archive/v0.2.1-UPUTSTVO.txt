@@ -1,0 +1,25 @@
+ŠTO VELIŠ? — 0.2.1
+Ažuriranje sa 0.2.0. Postojeći config.js i qr.js ostaju netaknuti.
+
+1. Supabase: SQL Editor → New query → kopiraj update-v021.sql → Run.
+   Dodaje privatnu tabelu priprema i tri autentifikovane RPC funkcije.
+   Postojeće sesije, glasovi i korisnici nijesu izmijenjeni.
+2. GitHub: zamijeni app.js, style.css, index.html; dodaj manifest.webmanifest,
+   icon-192.png i icon-512.png direktno u korijen repozitorijuma.
+3. Osvježi aplikaciju (Ctrl+F5). Prijavi se. Ako imaš stare lokalne pripreme,
+   klikni „Uvezi lokalne pripreme” u pregledaču gdje su napravljene.
+   Originali ostaju lokalno, već uvezeni identifikatori se preskaču.
+4. Provjeri „Sačuvano na nalogu” nakon izmjene. Prijavi se na drugom
+   uređaju i provjeri da li je priprema dostupna. „Prethodno pokrenute sesije”
+   prikazuje do 200 najnovijih sesija tog naloga iz postojeće baze.
+   Ako se pojavi sukob verzija, „Sačuvaj kao kopiju” čuva tvoju verziju pod
+   novim identifikatorom, a serverska verzija se ne prepisuje.
+5. Projektor: otvori link → Puni ekran. Ako pregledač ne podržava fullscreen,
+   aplikacija koristi kompaktniji prezentacijski režim. Trake pregledača
+   mogu ostati vidljive. Na iPhone-u: Safari → Dijeli → Dodaj na početni
+   ekran (otvori kao web-aplikaciju, ako se opcija pojavi). Pokreni ikonu,
+   na početnoj strani odaberi „Otvori projektor pomoću koda” i upiši kod.
+   Nema service workera niti offline glasanja. Internet je potreban.
+6. Testirano lokalno u Chromiumu, uz simulirane odgovore API-ja, ne na
+   produkcijskoj Supabase bazi ili fizičkom iPhone/Android uređaju.
+   Prije narednog seminara provjeri stvarni telefon, drugi računar i bazu.
