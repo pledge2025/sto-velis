@@ -123,3 +123,30 @@ h2,h3{line-height:1.25;letter-spacing:-.025em}button{font-weight:650}button.ghos
 @media(max-width:760px){.landing.wrap{padding:26px 16px calc(22px + env(safe-area-inset-bottom));min-height:0;gap:24px;justify-content:flex-start}.landing-grid{grid-template-columns:1fr;gap:26px}.landing-main{gap:12px}.landing-main h1{font-size:clamp(2.5rem,9.3vw,3.8rem)}.landing-intro{font-size:1rem}.landing-join{margin-top:4px}.landing-card{padding:18px;gap:10px}.landing-code{flex-direction:column;align-items:stretch;gap:10px}.landing-code button{width:100%}.landing-role h2 br{display:none}.landing-role .landing-icon{width:36px;height:36px}.landing-role{gap:10px}.landing-host>.eyebrow{margin-bottom:0}.landing-projector summary{gap:10px}.landing-footer{padding-top:12px}}
 
 .landing .landing-role-button{background:#eee9f6;color:#30245e}
+
+/* Final UI polish — scoped to landing and question editor. */
+.landing-main h1{font-size:clamp(2.5rem,4.6vw,4.3rem)}
+.landing-main .landing-accent{color:#D35B42}
+.landing-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.landing-join .landing-code{align-items:stretch}.landing-join .landing-code input{height:100%}
+.editor-workspace .editor-question-count{color:var(--muted);font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+.editor-workspace .editor-question-heading{margin-bottom:8px}
+.editor-workspace .question-link{align-items:center;gap:10px;border:1px solid transparent;min-height:54px;text-align:left;padding:10px 12px}
+.editor-workspace .question-link.active{background:#EBE6F4;border-color:#CFC3E3;box-shadow:inset 3px 0 #7960B5}
+.editor-workspace .question-link .editor-question-meta{display:grid;gap:3px;min-width:0;flex:1;overflow:visible;white-space:normal}
+.editor-question-meta strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.88rem;line-height:1.35}
+.editor-question-meta small{color:var(--muted);font-size:.72rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.editor-add-action{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.editor-workspace .editor-add-button{background:#30245E;color:white;min-height:44px;border-radius:8px;margin:0;white-space:normal}
+.editor-type-dialog.preview-dialog{width:min(680px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);padding:22px;overflow:auto;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:white;box-shadow:0 18px 60px #30245e24}
+.editor-type-dialog::backdrop{background:#20173866}
+.editor-type-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.editor-type-heading h3{font-size:1.25rem;color:#30245E;margin:0 0 5px}.editor-type-heading p{font-size:.88rem;margin:0}
+.editor-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.editor-type-choice{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-width:0;min-height:76px;padding:12px;background:#fff;color:#30245E;border:1px solid var(--line);border-radius:9px}
+.editor-type-choice:hover{background:#F7F4FB;border-color:#B9ACD6}.editor-type-choice:focus-visible{outline:2px solid #7960B5;outline-offset:2px}
+.editor-type-choice>svg{width:22px;height:22px;color:#7960B5;flex:none}.editor-type-choice>svg:last-child{width:15px;height:15px}
+.editor-type-choice>span{flex:1;min-width:0;display:grid;gap:4px}.editor-type-choice strong{font-size:.9rem;line-height:1.25;overflow-wrap:anywhere}.editor-type-choice small{font-size:.74rem;font-weight:400;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.editor-type-footer{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:760px){.landing-main h1{font-size:clamp(2.35rem,8.7vw,3.5rem)}}
+@media(max-width:540px){.editor-type-dialog.preview-dialog{padding:16px}.editor-type-grid{grid-template-columns:1fr}.editor-type-choice{min-height:62px}.editor-type-footer button{width:100%}}
