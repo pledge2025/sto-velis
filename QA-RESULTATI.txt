@@ -1,9 +1,0 @@
-PASS: interaction math, limits, normalization, conversion
-PASS: local vote, hidden/revealed projection, host for word
-PASS: local vote, hidden/revealed projection, host for open
-PASS: local vote, hidden/revealed projection, host for scale
-PASS: local vote, hidden/revealed projection, host for rank
-PASS: prior result review, report rows, raw text export, safe HTML, original question limits
-PASS: card sorting validation, all same category, hidden results, repeat, baseline, different n, stale repeat, subsequent questions, CSV comparison
-PASS: interaktivni test u izolovanom Chromiumu (about:blank, učitani stvarni app.js, interactions.js i CSS, simulirani lokalni storage). Klikovi u uređivaču, izbor svih šest kartica na telefonu, potvrda odgovora, otkrivanje, ponavljanje i poređenje na projektoru.
-Ograničenja: direktna navigacija na testnu adresu blokirana. Prelazak između demo prikaza izvršen DOM događajem jer se lokalna demo navigacija na uskom ekranu preklapa sa postojećim fiksnim kontrolama. Produkcijska baza i višekorisnički mrežni test nijesu izvršeni. SQL test je pripremljen, ali nije izvršen u ovom okruženju. PNG/Excel/PDF izvoz nije kompletno provjeren od kraja do kraja; podaci za izvoz jesu lokalno provjereni.
